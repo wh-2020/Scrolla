@@ -29,6 +29,8 @@ jobs:
 
       - name: Build unsigned .app
         run: |
+          set -o pipefail
+          mkdir -p build
           xcodebuild -project Scrolla.xcodeproj \
             -scheme Scrolla \
             -configuration Release \
@@ -41,7 +43,11 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
-            clean build
+            clean build 2>&1 | tee build/xcodebuild.log || {
+              echo "===== XCODEBUILD ERRORS ====="
+              grep -n -C 3 "error:" build/xcodebuild.log || tail -n 80 build/xcodebuild.log
+              exit 1
+            }
 
       - name: Package unsigned .ipa
         run: |

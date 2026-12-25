@@ -77,8 +77,8 @@ final class TTSPlaybackManager: NSObject, AVAudioPlayerDelegate, AVSpeechSynthes
     private var preloadedPlayerOrder: [String] = []
     private let offlineQueue = DispatchQueue(label: "com.scrolla.tts.offline", qos: .userInitiated)
     private static let nowPlayingQueue = DispatchQueue(label: "com.scrolla.tts.nowplaying", qos: .utility)
-    private nonisolated(unsafe) var offlineSynthesizer: AVSpeechSynthesizer?
-    private nonisolated(unsafe) var activeUtteranceID: ObjectIdentifier?
+    @ObservationIgnored private nonisolated(unsafe) var offlineSynthesizer: AVSpeechSynthesizer?
+    @ObservationIgnored private nonisolated(unsafe) var activeUtteranceID: ObjectIdentifier?
     private var playbackGeneration: Int = 0
     private var playbackTask: Task<Void, Never>?
     private var prefetchTask: Task<Void, Never>?
@@ -413,7 +413,6 @@ final class TTSPlaybackManager: NSObject, AVAudioPlayerDelegate, AVSpeechSynthes
 
     private func playCurrentParagraph(seekTo startTime: TimeInterval = 0, fastStart: Bool = false) {
         playbackGeneration += 1
-        let gen = playbackGeneration
         playbackTask?.cancel()
         spanTrackingTask?.cancel()
         audioPlayer?.delegate = nil
@@ -1428,20 +1427,18 @@ final class TTSPlaybackManager: NSObject, AVAudioPlayerDelegate, AVSpeechSynthes
                     audioData = nil
                 }
 
-                // Pre-decode and prepare AVAudioPlayer for up to maxPredecodeCount segments so transitions are 0ms gapless
+                // Pre-decode and prepare AVAudioPlayer for up to maxPredecodeCount segments on MainActor so AVAudioPlayer never crosses isolation boundaries
                 if offset < maxPredecodeCount, let data = audioData, !Task.isCancelled {
-                    if let prepared = try? AVAudioPlayer(data: data) {
-                        prepared.prepareToPlay()
-                        await MainActor.run { [weak self] in
-                            guard let self else { return }
-                            if self.preloadedPlayers[target.key] == nil {
-                                if self.preloadedPlayerOrder.count >= 6, let oldest = self.preloadedPlayerOrder.first {
-                                    self.preloadedPlayerOrder.removeFirst()
-                                    self.preloadedPlayers.removeValue(forKey: oldest)
-                                }
-                                self.preloadedPlayerOrder.append(target.key)
-                                self.preloadedPlayers[target.key] = prepared
+                    await MainActor.run { [weak self] in
+                        guard let self, self.preloadedPlayers[target.key] == nil else { return }
+                        if let prepared = try? AVAudioPlayer(data: data) {
+                            prepared.prepareToPlay()
+                            if self.preloadedPlayerOrder.count >= 6, let oldest = self.preloadedPlayerOrder.first {
+                                self.preloadedPlayerOrder.removeFirst()
+                                self.preloadedPlayers.removeValue(forKey: oldest)
                             }
+                            self.preloadedPlayerOrder.append(target.key)
+                            self.preloadedPlayers[target.key] = prepared
                         }
                     }
                 }
