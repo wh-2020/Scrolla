@@ -137,6 +137,10 @@ private struct TTSEngineSettingsView: View {
 
     @AppStorage("tts.edgeServerURL") private var edgeServerURL = ""
     @State private var edgeAPIKey = KeychainService.loadEdgeTTSKey() ?? ""
+    @State private var azureAPIKey = KeychainService.loadAzureKey() ?? ""
+    @State private var isTestingAzure = false
+    @State private var azureTestStatus: String?
+    @State private var azureTestOK = false
     @State private var serverVoices: [EdgeTTSService.VoiceItem] = []
     @State private var isLoadingVoices = false
     @State private var isCheckingHealth = false
@@ -293,6 +297,39 @@ private struct TTSEngineSettingsView: View {
                 } footer: {
                     Text("支持导入阅读（Legado）格式的 HTTP TTS JSON 配置，支持 {{speakText}}、{{speakSpeed}}、{{speakVoice}} 与 POST 请求。")
                 }
+            } else if settings.ttsEngine == .azure {
+                Section {
+                    TextField("服务区域（如 eastasia / eastus）", text: $settings.azureRegion)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                    SecureField("Azure Speech Key（存 Keychain）", text: $azureAPIKey)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .onChange(of: azureAPIKey) { _, val in
+                            KeychainService.saveAzureKey(val)
+                            settings.refreshAzureKeyStatus()
+                        }
+                    Button {
+                        Task { await testAzureConnection() }
+                    } label: {
+                        HStack {
+                            Label("测试 Azure 连接", systemImage: "checkmark.shield")
+                            Spacer()
+                            if isTestingAzure {
+                                ProgressView()
+                            } else if let azureTestStatus {
+                                Text(azureTestStatus)
+                                    .font(.caption)
+                                    .foregroundStyle(azureTestOK ? .green : .red)
+                            }
+                        }
+                    }
+                    .disabled(isTestingAzure || azureAPIKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                } header: {
+                    Text("Azure AI 语音配置")
+                } footer: {
+                    Text("请填写您自己的 Azure Speech 订阅密钥与区域，密钥将安全保存至系统 Keychain。")
+                }
             }
 
             Section("朗读参数") {
@@ -405,6 +442,19 @@ private struct TTSEngineSettingsView: View {
             try? await Task.sleep(for: .seconds(1.5))
             isTesting = false
             testStatus = "测试已触发"
+        }
+    }
+
+    private func testAzureConnection() async {
+        isTestingAzure = true
+        defer { isTestingAzure = false }
+        do {
+            let code = try await AzureTTSService.testConnection(apiKey: azureAPIKey, region: settings.azureRegion)
+            azureTestOK = true
+            azureTestStatus = "连接成功 (HTTP \(code))"
+        } catch {
+            azureTestOK = false
+            azureTestStatus = error.localizedDescription
         }
     }
 }

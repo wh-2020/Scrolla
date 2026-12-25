@@ -1,0 +1,79 @@
+name: Build & Release Unsigned IPA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Build unsigned .app
+        run: |
+          xcodebuild -project Scrolla.xcodeproj \
+            -scheme Scrolla \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            clean build
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p build/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/Scrolla.app build/Payload/
+          cd build
+          zip -qry Scrolla-unsigned.ipa Payload
+
+      - name: Generate changelog from recent commits
+        id: changelog
+        run: |
+          PREV_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+          if [ -n "$PREV_TAG" ]; then
+            NOTES=$(git log "${PREV_TAG}..HEAD" --pretty=format:"- %s (\`%h\`)" --no-merges)
+          else
+            NOTES=$(git log -n 10 --pretty=format:"- %s (\`%h\`)" --no-merges)
+          fi
+          if [ -z "$NOTES" ]; then
+            NOTES="- Routine build from \`${GITHUB_SHA::7}\`"
+          fi
+          {
+            echo "notes<<EOF"
+            echo "### Changes & Fixes"
+            echo "$NOTES"
+            echo ""
+            echo "### Assets"
+            echo "- \`Scrolla-unsigned.ipa\`: Unsigned iOS arm64 build (install via AltStore, SideStore, TrollStore, or self-sign)."
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Scrolla Build #${{ github.run_number }}
+          body: ${{ steps.changelog.outputs.notes }}
+          files: build/Scrolla-unsigned.ipa
+          draft: false
+          prerelease: false
