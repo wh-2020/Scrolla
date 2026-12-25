@@ -1,0 +1,554 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1C082B7726CC2A82C2E86E89 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6E9778A81795A9E76F36EA05 /* Assets.xcassets */; };
+		23B0FE5F0285B1EA2C803C38 /* ReaderContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA895EA1530B5CDCB6E534D /* ReaderContainerView.swift */; };
+		26C5FB2430E11F41B0EE4C4D /* ReaderSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3E7EC3D3653E0B3DFAB87EF /* ReaderSettingsSheet.swift */; };
+		2736D304BBE1F964C3C2F12C /* ScrollaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B21E55F535C036D9435FA787 /* ScrollaApp.swift */; };
+		35325D5B99933029729B5D4C /* TTSCacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C857209B4617A6A13B361F4D /* TTSCacheService.swift */; };
+		62E0CC1F5EA11C1B3AB41EC9 /* BookshelfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D45A7A6D2C6F4F8949328D /* BookshelfView.swift */; };
+		6A36E789FE9330D2205B2239 /* TXTParserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D26B5CFD1519011A1F0DCE2B /* TXTParserService.swift */; };
+		7048915472A3EFD297113825 /* BookCoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66465E6B59A47EE588B6A599 /* BookCoverView.swift */; };
+		704D4EC58146C0522E1C5C7D /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C254BB183A8DD5E9B870979D /* GlassCard.swift */; };
+		74CEA5286FA5B4D3B48454B7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F154B716B7434A9BD88C83A1 /* ContentView.swift */; };
+		79E09D507C084BA2B432C076 /* ReaderSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB1A408887D1F613CBCF6CF1 /* ReaderSettings.swift */; };
+		7D331384E80FA598E32973BF /* TTSPlaybackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D81CDC8A017087D4BA2ED8E7 /* TTSPlaybackManager.swift */; };
+		85F49E8795EA3238939EDDB4 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C7C1C85D1D54BC6126220E /* KeychainService.swift */; };
+		8E0EABE27241949507D2FD2C /* Book.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4319675AAD6952054A4AF5E4 /* Book.swift */; };
+		96076E0DE23B8EC0CBE3DAB7 /* TTSPlayerOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93B2ACAB33B23E3957F3269 /* TTSPlayerOverlay.swift */; };
+		A0C95FF92DF79CA33B68F1AB /* TOCAndBookmarksSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E677A665D598AC4421753924 /* TOCAndBookmarksSheet.swift */; };
+		AB18841D9099C86CF2457C25 /* BookSourcesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC45916DB9667B6AA2F8E768 /* BookSourcesView.swift */; };
+		B39390367E2945C4673F2B4A /* EPUBParserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50863372BA8F37DA2AA22064 /* EPUBParserService.swift */; };
+		B47BC76EDD6B25120B242E46 /* ReadingStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D64CF39D04A542F96346DD /* ReadingStatsView.swift */; };
+		B8802376BABA82B9FFFE1C43 /* OnlineBookService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F041A7E95D8280D2E5EE631 /* OnlineBookService.swift */; };
+		BA547156EFA15E28976E1F9F /* ScrollaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B593ACAC774E96AEFACAF68C /* ScrollaTests.swift */; };
+		CCC78FD598AC3A3482A253AC /* AzureTTSService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8D5513C81847D8E4BF1D50 /* AzureTTSService.swift */; };
+		E24263B527839BE40BF20A07 /* ReflowReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF1ED796DF3303F4456E839 /* ReflowReaderView.swift */; };
+		EC36940CAB6DA68A0C51E964 /* ZIPArchiveReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DF669F72B4A1CC59937E6F5 /* ZIPArchiveReader.swift */; };
+		F62DB2A5C2D44AF22838D979 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9936016C2D0B599ED5AA3FA6 /* SettingsView.swift */; };
+		F645A9D9043806FE48A20F50 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36743245D5BF97CF2B93179A /* DiscoverView.swift */; };
+		FDF47E5D8D9D88FEDF5AFA31 /* OriginalWebReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFDF734968578F87D772DD35 /* OriginalWebReaderView.swift */; };
+		FE9C06C219884404013117C8 /* EPUBModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55EFF22EDE75345C697747DD /* EPUBModels.swift */; };
+		1DAD6BBF675D45499BC45BD0 /* LegadoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04D1F89D12C44D3D9B4A9CB4 /* LegadoModels.swift */; };
+		C177648225BB4441A82EC074 /* LegadoSourceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E23A1110F85409E826B0F92 /* LegadoSourceEngine.swift */; };
+		531497BC47894807B1BF417A /* OnlineBookCacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF553FE659244A84A65535EE /* OnlineBookCacheService.swift */; };
+		83AD2A7FFA4F4ADCB9482D2C /* ContentFilterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C52682F73948C792F0543B /* ContentFilterService.swift */; };
+		54A580162B8945D4812CE56C /* WebDAVSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2563C6E0A09455795EC24DF /* WebDAVSyncService.swift */; };
+		F15F1F79A93447C4882F57DF /* BookListsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE77749DAFD45F9AC2F9EB9 /* BookListsView.swift */; };
+		F8CC0FF185A0401B9D748EA7 /* OnlineBookDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237328F96C7844F6BE32B8C8 /* OnlineBookDetailSheet.swift */; };
+		1BB46F2CD9414565AC901D13 /* ReplaceRulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200095252D8B47BB93946519 /* ReplaceRulesView.swift */; };
+		44A2C5EB8DAD4C8D83E60F16 /* SearchRankingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9D9CB8F599242C7BB9BC34C /* SearchRankingEngine.swift */; };
+		A0F5D59A07AC4FC7AAAE27A4 /* ChangeSourceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6377F2F983C416194993BF9 /* ChangeSourceSheet.swift */; };
+		804B071E4E6C42D38E1E2798 /* TOCLeftDrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70EF0F7624B74356A5BA8632 /* TOCLeftDrawerView.swift */; };
+		DAFDB374E92A42B19A48650B /* EdgeTTSService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B4F551C52F49369AC58DF3 /* EdgeTTSService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		15CDD9A67ADBFEE80CAD897B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1781F676DEDF5767F3243DB0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 147982BEBBBCF1EA792C8730;
+			remoteInfo = Scrolla;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		36743245D5BF97CF2B93179A /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DiscoverView.swift; path = Scrolla/Views/Discover/DiscoverView.swift; sourceTree = SOURCE_ROOT; };
+		4319675AAD6952054A4AF5E4 /* Book.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Book.swift; path = Scrolla/Models/Book.swift; sourceTree = SOURCE_ROOT; };
+		50863372BA8F37DA2AA22064 /* EPUBParserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EPUBParserService.swift; path = Scrolla/Services/EPUBParserService.swift; sourceTree = SOURCE_ROOT; };
+		5141EFFF35ACD6C51F274E4D /* Scrolla.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Scrolla.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		55EFF22EDE75345C697747DD /* EPUBModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EPUBModels.swift; path = Scrolla/Models/EPUBModels.swift; sourceTree = SOURCE_ROOT; };
+		57D64CF39D04A542F96346DD /* ReadingStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReadingStatsView.swift; path = Scrolla/Views/Stats/ReadingStatsView.swift; sourceTree = SOURCE_ROOT; };
+		66465E6B59A47EE588B6A599 /* BookCoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BookCoverView.swift; path = Scrolla/Views/Components/BookCoverView.swift; sourceTree = SOURCE_ROOT; };
+		68D128FAC7073081D8355714 /* ScrollaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ScrollaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E9778A81795A9E76F36EA05 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Scrolla/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		78D45A7A6D2C6F4F8949328D /* BookshelfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BookshelfView.swift; path = Scrolla/Views/Bookshelf/BookshelfView.swift; sourceTree = SOURCE_ROOT; };
+		7DF669F72B4A1CC59937E6F5 /* ZIPArchiveReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ZIPArchiveReader.swift; path = Scrolla/Services/ZIPArchiveReader.swift; sourceTree = SOURCE_ROOT; };
+		9936016C2D0B599ED5AA3FA6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = Scrolla/Views/Settings/SettingsView.swift; sourceTree = SOURCE_ROOT; };
+		9F041A7E95D8280D2E5EE631 /* OnlineBookService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OnlineBookService.swift; path = Scrolla/Services/OnlineBookService.swift; sourceTree = SOURCE_ROOT; };
+		AE8D5513C81847D8E4BF1D50 /* AzureTTSService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AzureTTSService.swift; path = Scrolla/Services/AzureTTSService.swift; sourceTree = SOURCE_ROOT; };
+		B21E55F535C036D9435FA787 /* ScrollaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScrollaApp.swift; path = Scrolla/App/ScrollaApp.swift; sourceTree = SOURCE_ROOT; };
+		B593ACAC774E96AEFACAF68C /* ScrollaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScrollaTests.swift; path = ScrollaTests/ScrollaTests.swift; sourceTree = SOURCE_ROOT; };
+		B93B2ACAB33B23E3957F3269 /* TTSPlayerOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TTSPlayerOverlay.swift; path = Scrolla/Views/Reader/TTSPlayerOverlay.swift; sourceTree = SOURCE_ROOT; };
+		C254BB183A8DD5E9B870979D /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GlassCard.swift; path = Scrolla/Views/Components/GlassCard.swift; sourceTree = SOURCE_ROOT; };
+		C857209B4617A6A13B361F4D /* TTSCacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TTSCacheService.swift; path = Scrolla/Services/TTSCacheService.swift; sourceTree = SOURCE_ROOT; };
+		CBF1ED796DF3303F4456E839 /* ReflowReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReflowReaderView.swift; path = Scrolla/Views/Reader/ReflowReaderView.swift; sourceTree = SOURCE_ROOT; };
+		D26B5CFD1519011A1F0DCE2B /* TXTParserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TXTParserService.swift; path = Scrolla/Services/TXTParserService.swift; sourceTree = SOURCE_ROOT; };
+		D3E7EC3D3653E0B3DFAB87EF /* ReaderSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReaderSettingsSheet.swift; path = Scrolla/Views/Reader/ReaderSettingsSheet.swift; sourceTree = SOURCE_ROOT; };
+		D81CDC8A017087D4BA2ED8E7 /* TTSPlaybackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TTSPlaybackManager.swift; path = Scrolla/Services/TTSPlaybackManager.swift; sourceTree = SOURCE_ROOT; };
+		DC45916DB9667B6AA2F8E768 /* BookSourcesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BookSourcesView.swift; path = Scrolla/Views/Discover/BookSourcesView.swift; sourceTree = SOURCE_ROOT; };
+		E677A665D598AC4421753924 /* TOCAndBookmarksSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TOCAndBookmarksSheet.swift; path = Scrolla/Views/Reader/TOCAndBookmarksSheet.swift; sourceTree = SOURCE_ROOT; };
+		E99773C290C23582201C5843 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Scrolla/Info.plist; sourceTree = SOURCE_ROOT; };
+		EB1A408887D1F613CBCF6CF1 /* ReaderSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReaderSettings.swift; path = Scrolla/Models/ReaderSettings.swift; sourceTree = SOURCE_ROOT; };
+		EFDF734968578F87D772DD35 /* OriginalWebReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OriginalWebReaderView.swift; path = Scrolla/Views/Reader/OriginalWebReaderView.swift; sourceTree = SOURCE_ROOT; };
+		F0C7C1C85D1D54BC6126220E /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KeychainService.swift; path = Scrolla/Services/KeychainService.swift; sourceTree = SOURCE_ROOT; };
+		F154B716B7434A9BD88C83A1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = Scrolla/App/ContentView.swift; sourceTree = SOURCE_ROOT; };
+		FCA895EA1530B5CDCB6E534D /* ReaderContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReaderContainerView.swift; path = Scrolla/Views/Reader/ReaderContainerView.swift; sourceTree = SOURCE_ROOT; };
+		04D1F89D12C44D3D9B4A9CB4 /* LegadoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LegadoModels.swift; path = Scrolla/Models/LegadoModels.swift; sourceTree = SOURCE_ROOT; };
+		2E23A1110F85409E826B0F92 /* LegadoSourceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LegadoSourceEngine.swift; path = Scrolla/Services/LegadoSourceEngine.swift; sourceTree = SOURCE_ROOT; };
+		AF553FE659244A84A65535EE /* OnlineBookCacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OnlineBookCacheService.swift; path = Scrolla/Services/OnlineBookCacheService.swift; sourceTree = SOURCE_ROOT; };
+		B8C52682F73948C792F0543B /* ContentFilterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentFilterService.swift; path = Scrolla/Services/ContentFilterService.swift; sourceTree = SOURCE_ROOT; };
+		F2563C6E0A09455795EC24DF /* WebDAVSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WebDAVSyncService.swift; path = Scrolla/Services/WebDAVSyncService.swift; sourceTree = SOURCE_ROOT; };
+		4DE77749DAFD45F9AC2F9EB9 /* BookListsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BookListsView.swift; path = Scrolla/Views/Discover/BookListsView.swift; sourceTree = SOURCE_ROOT; };
+		237328F96C7844F6BE32B8C8 /* OnlineBookDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OnlineBookDetailSheet.swift; path = Scrolla/Views/Discover/OnlineBookDetailSheet.swift; sourceTree = SOURCE_ROOT; };
+		200095252D8B47BB93946519 /* ReplaceRulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReplaceRulesView.swift; path = Scrolla/Views/Settings/ReplaceRulesView.swift; sourceTree = SOURCE_ROOT; };
+		E9D9CB8F599242C7BB9BC34C /* SearchRankingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SearchRankingEngine.swift; path = Scrolla/Services/SearchRankingEngine.swift; sourceTree = SOURCE_ROOT; };
+		B6377F2F983C416194993BF9 /* ChangeSourceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChangeSourceSheet.swift; path = Scrolla/Views/Reader/ChangeSourceSheet.swift; sourceTree = SOURCE_ROOT; };
+		70EF0F7624B74356A5BA8632 /* TOCLeftDrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TOCLeftDrawerView.swift; path = Scrolla/Views/Reader/TOCLeftDrawerView.swift; sourceTree = SOURCE_ROOT; };
+		38B4F551C52F49369AC58DF3 /* EdgeTTSService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EdgeTTSService.swift; path = Scrolla/Services/EdgeTTSService.swift; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4D27AC12FC3E4BC51E895943 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9CA6152344BFED51168D765 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A85897F1A32FE9B91C081CD = {
+			isa = PBXGroup;
+			children = (
+				1E04D78B3E5C1452240BD84B /* Scrolla */,
+				0B98A5156ACD74D986659292 /* ScrollaTests */,
+				B88D7E26791946AEFDCC8BB7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0B98A5156ACD74D986659292 /* ScrollaTests */ = {
+			isa = PBXGroup;
+			children = (
+				B593ACAC774E96AEFACAF68C /* ScrollaTests.swift */,
+			);
+			name = ScrollaTests;
+			sourceTree = "<group>";
+		};
+		0C17B61055A0A7D9995AE8C9 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				9860AA684032071480FCB249 /* Components */,
+				9F02E4090C054C5794B5AF3A /* Bookshelf */,
+				C4BF9FD5531DC8D00B0F0E10 /* Discover */,
+				662149536A0159A76B49B4CF /* Stats */,
+				7DE9B1E2BF12555089ADE619 /* Reader */,
+				60570B7094A1CEE0510E3A1F /* Settings */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+		1E04D78B3E5C1452240BD84B /* Scrolla */ = {
+			isa = PBXGroup;
+			children = (
+				E99773C290C23582201C5843 /* Info.plist */,
+				6E9778A81795A9E76F36EA05 /* Assets.xcassets */,
+				59A16E56D98F676A3A9DF036 /* App */,
+				5CC5CF58C9DBD6E6A888445F /* Models */,
+				5FB72A922B2627B630EF94CE /* Services */,
+				0C17B61055A0A7D9995AE8C9 /* Views */,
+			);
+			name = Scrolla;
+			sourceTree = "<group>";
+		};
+		59A16E56D98F676A3A9DF036 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B21E55F535C036D9435FA787 /* ScrollaApp.swift */,
+				F154B716B7434A9BD88C83A1 /* ContentView.swift */,
+			);
+			name = App;
+			sourceTree = "<group>";
+		};
+		5CC5CF58C9DBD6E6A888445F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				4319675AAD6952054A4AF5E4 /* Book.swift */,
+				55EFF22EDE75345C697747DD /* EPUBModels.swift */,
+				04D1F89D12C44D3D9B4A9CB4 /* LegadoModels.swift */,
+				EB1A408887D1F613CBCF6CF1 /* ReaderSettings.swift */,
+			);
+			name = Models;
+			sourceTree = "<group>";
+		};
+		5FB72A922B2627B630EF94CE /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F0C7C1C85D1D54BC6126220E /* KeychainService.swift */,
+				7DF669F72B4A1CC59937E6F5 /* ZIPArchiveReader.swift */,
+				50863372BA8F37DA2AA22064 /* EPUBParserService.swift */,
+				D26B5CFD1519011A1F0DCE2B /* TXTParserService.swift */,
+				9F041A7E95D8280D2E5EE631 /* OnlineBookService.swift */,
+				E9D9CB8F599242C7BB9BC34C /* SearchRankingEngine.swift */,
+				F2563C6E0A09455795EC24DF /* WebDAVSyncService.swift */,
+				B8C52682F73948C792F0543B /* ContentFilterService.swift */,
+				AF553FE659244A84A65535EE /* OnlineBookCacheService.swift */,
+				2E23A1110F85409E826B0F92 /* LegadoSourceEngine.swift */,
+				AE8D5513C81847D8E4BF1D50 /* AzureTTSService.swift */,
+				38B4F551C52F49369AC58DF3 /* EdgeTTSService.swift */,
+				C857209B4617A6A13B361F4D /* TTSCacheService.swift */,
+				D81CDC8A017087D4BA2ED8E7 /* TTSPlaybackManager.swift */,
+			);
+			name = Services;
+			sourceTree = "<group>";
+		};
+		60570B7094A1CEE0510E3A1F /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				9936016C2D0B599ED5AA3FA6 /* SettingsView.swift */,
+				200095252D8B47BB93946519 /* ReplaceRulesView.swift */,
+			);
+			name = Settings;
+			sourceTree = "<group>";
+		};
+		662149536A0159A76B49B4CF /* Stats */ = {
+			isa = PBXGroup;
+			children = (
+				57D64CF39D04A542F96346DD /* ReadingStatsView.swift */,
+			);
+			name = Stats;
+			sourceTree = "<group>";
+		};
+		7DE9B1E2BF12555089ADE619 /* Reader */ = {
+			isa = PBXGroup;
+			children = (
+				CBF1ED796DF3303F4456E839 /* ReflowReaderView.swift */,
+				EFDF734968578F87D772DD35 /* OriginalWebReaderView.swift */,
+				D3E7EC3D3653E0B3DFAB87EF /* ReaderSettingsSheet.swift */,
+				E677A665D598AC4421753924 /* TOCAndBookmarksSheet.swift */,
+				B93B2ACAB33B23E3957F3269 /* TTSPlayerOverlay.swift */,
+				FCA895EA1530B5CDCB6E534D /* ReaderContainerView.swift */,
+				70EF0F7624B74356A5BA8632 /* TOCLeftDrawerView.swift */,
+				B6377F2F983C416194993BF9 /* ChangeSourceSheet.swift */,
+			);
+			name = Reader;
+			sourceTree = "<group>";
+		};
+		9860AA684032071480FCB249 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				C254BB183A8DD5E9B870979D /* GlassCard.swift */,
+				66465E6B59A47EE588B6A599 /* BookCoverView.swift */,
+			);
+			name = Components;
+			sourceTree = "<group>";
+		};
+		9F02E4090C054C5794B5AF3A /* Bookshelf */ = {
+			isa = PBXGroup;
+			children = (
+				78D45A7A6D2C6F4F8949328D /* BookshelfView.swift */,
+			);
+			name = Bookshelf;
+			sourceTree = "<group>";
+		};
+		B88D7E26791946AEFDCC8BB7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5141EFFF35ACD6C51F274E4D /* Scrolla.app */,
+				68D128FAC7073081D8355714 /* ScrollaTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C4BF9FD5531DC8D00B0F0E10 /* Discover */ = {
+			isa = PBXGroup;
+			children = (
+				DC45916DB9667B6AA2F8E768 /* BookSourcesView.swift */,
+				237328F96C7844F6BE32B8C8 /* OnlineBookDetailSheet.swift */,
+				4DE77749DAFD45F9AC2F9EB9 /* BookListsView.swift */,
+				36743245D5BF97CF2B93179A /* DiscoverView.swift */,
+			);
+			name = Discover;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		147982BEBBBCF1EA792C8730 /* Scrolla */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94CF95064F0B2CB934AF2EA1 /* Build configuration list for PBXNativeTarget "Scrolla" */;
+			buildPhases = (
+				8DAE9C34C85542F9903EEFA4 /* Sources */,
+				C9CA6152344BFED51168D765 /* Frameworks */,
+				214EAFDDECD4447341A419D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Scrolla;
+			productName = Scrolla;
+			productReference = 5141EFFF35ACD6C51F274E4D /* Scrolla.app */;
+			productType = "com.apple.product-type.application";
+		};
+		208C54D1C19CFF7994A925A1 /* ScrollaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 108AA02AEE8595A821BF66A8 /* Build configuration list for PBXNativeTarget "ScrollaTests" */;
+			buildPhases = (
+				72C76486F12816B2584F5FFE /* Sources */,
+				4D27AC12FC3E4BC51E895943 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				948D90978E3E9713CED5C5B0 /* PBXTargetDependency */,
+			);
+			name = ScrollaTests;
+			productName = ScrollaTests;
+			productReference = 68D128FAC7073081D8355714 /* ScrollaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1781F676DEDF5767F3243DB0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 9B7A4A2B574091F58331C211 /* Build configuration list for PBXProject "Scrolla" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 0A85897F1A32FE9B91C081CD;
+			productRefGroup = B88D7E26791946AEFDCC8BB7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				147982BEBBBCF1EA792C8730 /* Scrolla */,
+				208C54D1C19CFF7994A925A1 /* ScrollaTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		214EAFDDECD4447341A419D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C082B7726CC2A82C2E86E89 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		72C76486F12816B2584F5FFE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA547156EFA15E28976E1F9F /* ScrollaTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8DAE9C34C85542F9903EEFA4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2736D304BBE1F964C3C2F12C /* ScrollaApp.swift in Sources */,
+				74CEA5286FA5B4D3B48454B7 /* ContentView.swift in Sources */,
+				8E0EABE27241949507D2FD2C /* Book.swift in Sources */,
+				FE9C06C219884404013117C8 /* EPUBModels.swift in Sources */,
+				79E09D507C084BA2B432C076 /* ReaderSettings.swift in Sources */,
+				85F49E8795EA3238939EDDB4 /* KeychainService.swift in Sources */,
+				EC36940CAB6DA68A0C51E964 /* ZIPArchiveReader.swift in Sources */,
+				B39390367E2945C4673F2B4A /* EPUBParserService.swift in Sources */,
+				6A36E789FE9330D2205B2239 /* TXTParserService.swift in Sources */,
+				B8802376BABA82B9FFFE1C43 /* OnlineBookService.swift in Sources */,
+				CCC78FD598AC3A3482A253AC /* AzureTTSService.swift in Sources */,
+				DAFDB374E92A42B19A48650B /* EdgeTTSService.swift in Sources */,
+				35325D5B99933029729B5D4C /* TTSCacheService.swift in Sources */,
+				7D331384E80FA598E32973BF /* TTSPlaybackManager.swift in Sources */,
+				704D4EC58146C0522E1C5C7D /* GlassCard.swift in Sources */,
+				7048915472A3EFD297113825 /* BookCoverView.swift in Sources */,
+				62E0CC1F5EA11C1B3AB41EC9 /* BookshelfView.swift in Sources */,
+				AB18841D9099C86CF2457C25 /* BookSourcesView.swift in Sources */,
+				F645A9D9043806FE48A20F50 /* DiscoverView.swift in Sources */,
+				B47BC76EDD6B25120B242E46 /* ReadingStatsView.swift in Sources */,
+				E24263B527839BE40BF20A07 /* ReflowReaderView.swift in Sources */,
+				FDF47E5D8D9D88FEDF5AFA31 /* OriginalWebReaderView.swift in Sources */,
+				26C5FB2430E11F41B0EE4C4D /* ReaderSettingsSheet.swift in Sources */,
+				A0C95FF92DF79CA33B68F1AB /* TOCAndBookmarksSheet.swift in Sources */,
+				96076E0DE23B8EC0CBE3DAB7 /* TTSPlayerOverlay.swift in Sources */,
+				23B0FE5F0285B1EA2C803C38 /* ReaderContainerView.swift in Sources */,
+				804B071E4E6C42D38E1E2798 /* TOCLeftDrawerView.swift in Sources */,
+				A0F5D59A07AC4FC7AAAE27A4 /* ChangeSourceSheet.swift in Sources */,
+				F62DB2A5C2D44AF22838D979 /* SettingsView.swift in Sources */,
+				44A2C5EB8DAD4C8D83E60F16 /* SearchRankingEngine.swift in Sources */,
+				1DAD6BBF675D45499BC45BD0 /* LegadoModels.swift in Sources */,
+				C177648225BB4441A82EC074 /* LegadoSourceEngine.swift in Sources */,
+				531497BC47894807B1BF417A /* OnlineBookCacheService.swift in Sources */,
+				83AD2A7FFA4F4ADCB9482D2C /* ContentFilterService.swift in Sources */,
+				54A580162B8945D4812CE56C /* WebDAVSyncService.swift in Sources */,
+				F15F1F79A93447C4882F57DF /* BookListsView.swift in Sources */,
+				F8CC0FF185A0401B9D748EA7 /* OnlineBookDetailSheet.swift in Sources */,
+				1BB46F2CD9414565AC901D13 /* ReplaceRulesView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		948D90978E3E9713CED5C5B0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 147982BEBBBCF1EA792C8730 /* Scrolla */;
+			targetProxy = 15CDD9A67ADBFEE80CAD897B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4F1805E2FEC17D315B8F5CF3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.scrolla.readerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Scrolla.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Scrolla";
+			};
+			name = Debug;
+		};
+		68D252F1D9E55DEBB9712E88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.scrolla.readerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Scrolla.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Scrolla";
+			};
+			name = Release;
+		};
+		6FD51FE8A48050B44AFCCF21 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				DEVELOPMENT_TEAM = ZWLKGNYQ24;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Scrolla/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.scrolla.reader;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		720053A8D23AE1812A418094 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		935AC6FFCB996012ECD3A455 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B2F784F5305FC92A81050698 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				DEVELOPMENT_TEAM = ZWLKGNYQ24;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Scrolla/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.scrolla.reader;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		108AA02AEE8595A821BF66A8 /* Build configuration list for PBXNativeTarget "ScrollaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F1805E2FEC17D315B8F5CF3 /* Debug */,
+				68D252F1D9E55DEBB9712E88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		94CF95064F0B2CB934AF2EA1 /* Build configuration list for PBXNativeTarget "Scrolla" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6FD51FE8A48050B44AFCCF21 /* Debug */,
+				B2F784F5305FC92A81050698 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9B7A4A2B574091F58331C211 /* Build configuration list for PBXProject "Scrolla" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				720053A8D23AE1812A418094 /* Debug */,
+				935AC6FFCB996012ECD3A455 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1781F676DEDF5767F3243DB0 /* Project object */;
+}
